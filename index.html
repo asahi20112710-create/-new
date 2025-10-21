@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ぬりかべソルバー (Nurikabe Solver)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>ぬりかべソルバー</h1>
+
+        <div class="info-section">
+            <h2>ルール</h2>
+            <ul>
+                <li>数字のマスは白マス（島）で、その数字は島のサイズを示す</li>
+                <li>白マスは島ごとに連結し、各島には1つの数字が含まれる</li>
+                <li>黒マスは全て連結している</li>
+                <li>黒マスで2×2の塊を作ってはいけない</li>
+            </ul>
+        </div>
+
+        <div class="controls">
+            <div class="size-controls">
+                <label>
+                    グリッドサイズ:
+                    <select id="gridSize">
+                        <option value="5">5×5</option>
+                        <option value="7" selected>7×7</option>
+                        <option value="9">9×9</option>
+                        <option value="10">10×10</option>
+                    </select>
+                </label>
+                <button id="createGrid">グリッド作成</button>
+            </div>
+
+            <div class="action-controls">
+                <button id="solveBtn" class="primary-btn">解く</button>
+                <button id="clearBtn">クリア</button>
+                <button id="resetBtn">リセット</button>
+            </div>
+
+            <div class="example-controls">
+                <label>サンプルパズル:</label>
+                <button class="example-btn" data-example="1">例題1 (5×5)</button>
+                <button class="example-btn" data-example="2">例題2 (7×7)</button>
+                <button class="example-btn" data-example="3">例題3 (9×9)</button>
+                <button class="example-btn" data-example="4">例題4 (10×10)</button>
+            </div>
+        </div>
+
+        <div id="puzzleContainer">
+            <div id="grid"></div>
+        </div>
+
+        <div id="status" class="status"></div>
+
+        <div class="instructions">
+            <h3>使い方</h3>
+            <p><strong>入力方法:</strong> セルをクリックして数字を入力してください（1-9）。もう一度クリックでクリアできます。</p>
+            <p><strong>解答表示:</strong> 「解く」ボタンを押すと、白マス（□）と黒マス（■）が表示されます。</p>
+        </div>
+    </div>
+
+    <script src="nurikabe.js"></script>
+</body>
+</html>
